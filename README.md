@@ -54,3 +54,21 @@ API возвращает JSON с полем `predicted_price`.
 
 Откройте `01_training.ipynb` или `02_pipeline.ipynb` и выполните
 все ячейки сверху вниз.
+
+## ДЗ 2
+
+Установите зависимости из корня репозитория:
+
+```bash
+python -m pip install -r requirements.txt jupyterlab mlflow pytest httpx streamlit
+```
+
+- **MLflow.** Передайте ключи S3 через окружение, как описано выше.
+  Из того же терминала запустите `python -m jupyterlab` и выполните
+  `03_mlflow.ipynb` сверху вниз. Ноутбук сравнивает модели с 50 и 100
+  деревьями по MAE на сентябрьской выборке.
+- **Тесты и CI.** Локальный запуск — `python -m pytest -q`.
+  GitHub Actions запускает тесты при push и открытии PR.
+- **Streamlit.** Запустите `python -m streamlit run streamlit_app.py`.
+  Загрузите `examples/baseline.csv` как базовую выборку и
+  `examples/new.csv` как новую. На странице появятся статистика и два графика
